@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yakubu Salihu Alfa – Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fa;
+            color: #1a1a2e;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-primary {
+            background: #b8860b;
+            color: white;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #8b6508;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(184, 134, 11, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #b8860b;
+            border: 2px solid #b8860b;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            background: #b8860b;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ===== HEADER / NAV ===== */
+        .navbar {
+            background: white;
+            padding: 16px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #b8860b;
+        }
+
+        .logo span {
+            color: #1a1a2e;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .nav-links a {
+            color: #333;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #b8860b;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .hero .profile-img {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #b8860b;
+            box-shadow: 0 8px 25px rgba(184, 134, 11, 0.25);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+
+        .hero h1 span {
+            color: #b8860b;
+        }
+
+        .hero .title {
+            font-size: 20px;
+            color: #555;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .hero .tagline {
+            font-size: 16px;
+            color: #666;
+            max-width: 550px;
+            margin: 0 auto 30px;
+        }
+
+        .hero .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title span {
+            color: #b8860b;
+        }
+
+        /* ===== ABOUT ===== */
+        .about {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: #555;
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+
+        .about-text .highlight {
+            color: #b8860b;
+            font-weight: 600;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            text-align: center;
+        }
+
+        .stat-box {
+            background: #f5f7fa;
+            padding: 20px;
+            border-radius: 16px;
+            transition: 0.3s;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-box .number {
+            font-size: 32px;
+            font-weight: 800;
+            color: #b8860b;
+        }
+
+        .stat-box .label {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* ===== SKILLS ===== */
+        .skills {
+            padding: 60px 0;
+            background: #f5f7fa;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 24px 16px;
+            border-radius: 16px;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid transparent;
+        }
+
+        .skill-card:hover {
+            border-color: #b8860b;
+            transform: translateY(-4px);
+        }
+
+        .skill-card .icon {
+            font-size: 36px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .skill-card .name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* ===== PROJECTS ===== */
+        .projects {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: #f5f7fa;
+            border-radius: 16px;
+            padding: 24px;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .project-card:hover {
+            border-color: #b8860b;
+            transform: translateY(-4px);
+        }
+
+        .project-card .icon {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .project-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .project-card p {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 12px;
+        }
+
+        .project-card .tag {
+            display: inline-block;
+            background: #b8860b;
+            color: white;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .project-card .btn-small {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #b8860b;
+        }
+
+        .project-card .btn-small:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== CERTIFICATES ===== */
+        .certificates {
+            padding: 60px 0;
+            background: #f5f7fa;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .cert-card {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            border-left: 4px solid #b8860b;
+        }
+
+        .cert-card .icon {
+            font-size: 32px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .cert-card h4 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .cert-card p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            padding: 60px 0;
+            background: white;
+            text-align: center;
+        }
+
+        .contact .sub {
+            color: #555;
+            margin-bottom: 24px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .contact-links a {
+            background: #f5f7fa;
+            padding: 14px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-links a:hover {
+            background: #b8860b;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 24px 0;
+            text-align: center;
+            font-size: 14px;
+            color: #888;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .footer strong {
+            color: #1a1a2e;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                gap: 12px;
+                background: white;
+                padding: 20px;
+                border-radius: 16px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                position: absolute;
+                top: 70px;
+                right: 20px;
+                width: 200px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .stat-box .number {
+                font-size: 24px;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 26px;
+            }
+            .hero .title {
+                font-size: 16px;
+            }
+            .hero .profile-img {
+                width: 130px;
+                height: 130px;
+            }
+            .about-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">YS<span>.</span></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#certificates">Certificates</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">☰</div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="container">
+            <img 
+                src="https://i.postimg.cc/Bb21ccqF/79f375cc-227a-426d-a6cd-b051eb09d01b-(1).png" 
+                alt="Yakubu Salihu Alfa" 
+                class="profile-img"
+            />
+            <h1>I'm <span>Yakubu Salihu Alfa</span></h1>
+            <p class="title">Depot Manager | Developer | Community Builder</p>
+            <p class="tagline">
+                I manage depots, build web apps, and empower communities through technology and service.
+            </p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn-primary">View My Work</a>
+                <a href="#contact" class="btn-outline">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About <span>Me</span></h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        I am a dedicated <span class="highlight">Depot in Charge</span> with over 5 years of experience in tobacco distribution and warehouse management.
+                    </p>
+                    <p>
+                        I have successfully completed certifications in <span class="highlight">Depot & Credit Management</span> and <span class="highlight">Vibe Code</span>, and I am passionate about using technology to solve real-world problems.
+                    </p>
+                    <p>
+                        I built <span class="highlight">MyTown</span> — a community companion app — and I am currently expanding my skills in web development, data analysis, and digital marketing.
+                    </p>
+                    <p>
+                        🎯 <strong>Mission:</strong> To combine logistics expertise with digital innovation for community impact.
+                    </p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-box">
+                        <div class="number">5+</div>
+                        <div class="label">Years Experience</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">25+</div>
+                        <div class="label">Projects Built</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">10</div>
+                        <div class="label">Certifications</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">My <span>Skills</span></h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <span class="icon">📦</span>
+                    <div class="name">Depot Management</div>
+                </div>
+                <div class="skill-card">
+                    <span class="icon">💻</span>
+                    <div class="name">HTML / CSS / JS</div>
+                </div>
+                <div class="skill-card">
+                    <span class="icon">📊</span>
+                    <div class="name">Data Analysis</div>
+                </div>
+                <div class="skill-card">
+                    <span class="icon">📱</span>
+                    <div class="name">App Development</div>
+                </div>
+                <div class="skill-card">
+                    <span class="icon">📈</span>
+                    <div class="name">Excel & Reporting</div>
+                </div>
+                <div class="skill-card">
+                    <span class="icon">🤝</span>
+                    <div class="name">Team Leadership</div>
+                </div>
+                <div class="skill-card">
+                    <span class="icon">📋</span>
+                    <div class="name">Credit Management</div>
+                </div>
+                <div class="skill-card">
+                    <span class="icon">🌍</span>
+                    <div class="name">Community Building</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title">My <span>Projects</span></h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <span class="icon">🏘️</span>
+                    <h3>MyTown – Community App</h3>
+                    <p>A mobile-friendly community app with market prices, health tips, jobs, prayer times, and notice board.</p>
+                    <span class="tag">Live</span>
+                    <br>
+                    <a href="https://Salihualfa.github.io" target="_blank" class="btn-small">🔗 View App →</a>
+                </div>
+                <div class="project-card">
+                    <span class="icon">📦</span>
+                    <h3>Depot Stock Tracker</h3>
+                    <p>A tool for tracking stock levels, reorder alerts, and daily inventory management.</p>
+                    <span class="tag">Tool</span>
+                </div>
+                <div class="project-card">
+                    <span class="icon">💰</span>
+                    <h3>Credit Monitor</h3>
+                    <p>Customer credit limit tracking, overdue alerts, and collection management system.</p>
+                    <span class="tag">Tool</span>
+                </div>
+                <div class="project-card">
+                    <span class="icon">📊</span>
+                    <h3>Depot Dashboard</h3>
+                    <p>Daily depot performance dashboard with KPIs and real-time reporting.</p>
+                    <span class="tag">Tool</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CERTIFICATES ===== -->
+    <section class="certificates" id="certificates">
+        <div class="container">
+            <h2 class="section-title">My <span>Certificates</span></h2>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <span class="icon">🎓</span>
+                    <h4>Depot & Credit Management</h4>
+                    <p>DeepSeek AI Academy — Distinction (100%)</p>
+                </div>
+                <div class="cert-card">
+                    <span class="icon">💻</span>
+                    <h4>Vibe Code Certification</h4>
+                    <p>DeepSeek AI Academy — 25+ Projects Built</p>
+                </div>
+                <div class="cert-card">
+                    <span class="icon">📱</span>
+                    <h4>App Development</h4>
+                    <p>AppCreator24 — MyTown Community App</p>
+                </div>
+                <div class="cert-card">
+                    <span class="icon">📊</span>
+                    <h4>Data Analysis</h4>
+                    <p>Excel, KPIs, Dashboards</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In <span>Touch</span></h2>
+            <p class="sub">I'm always open to new opportunities, collaborations, or just a chat.</p>
+            <div class="contact-links">
+                <a href="https://wa.me/2348060013349" target="_blank">💬 WhatsApp</a>
+                <a href="https://www.linkedin.com/in/salihu-y-alfa-47915225a" target="_blank">🔗 LinkedIn</a>
+                <a href="https://www.facebook.com/profile.php?id=61582331946416" target="_blank">📘 Facebook</a>
+                <a href="https://github.com/Salihualfa" target="_blank">🐙 GitHub</a>
+                <a href="mailto:salihualfadawaki@gmail.com">📧 Email</a>
+            </div>
+            <a href="#" class="btn-primary" onclick="downloadCV()">📄 Download CV</a>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 <strong>Yakubu Salihu Alfa</strong> — Built with ❤️ | Hosted on GitHub Pages</p>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPT ===== -->
+    <script>
+        // Toggle mobile menu
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+
+        // Close menu on link click (mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Download CV function (simulated)
+        function downloadCV() {
+            alert("📄 Your CV will be downloaded here.\n\nYou can upload a PDF file to your GitHub repository and link it here.");
+        }
+
+        console.log("🚀 Yakubu Salihu Alfa – Portfolio loaded!");
+    </script>
+
+</body>
+</html>
